@@ -260,7 +260,7 @@ export default function App() {
                       <tr className="border-b bg-slate-50">
                         <th className="text-left p-3 text-slate-600 font-medium text-xs uppercase">Target</th>
                         <th className="text-left p-3 text-slate-600 font-medium text-xs uppercase">Owner</th>
-                        <th className="text-center p-3 text-slate-600 font-medium text-xs uppercase">Engagements Deals</th>
+                        <th className="text-center p-3 text-slate-600 font-medium text-xs uppercase"># Engagements Pipeline Deals</th>
                         <th className="text-left p-3 text-slate-600 font-medium text-xs uppercase">Non-Engagements Deals</th>
                         <th className="text-left p-3 text-slate-600 font-medium text-xs uppercase">Pipeline ID</th>
                       </tr>

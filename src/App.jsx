@@ -142,7 +142,9 @@ export default function App() {
             targetName: p.target_name || p.hs_course_name || '(unnamed)',
             ownerName: ownerMap[ownerId] || 'Unassigned',
             totalDeals: targetDealIds.length,
-            engagementsDeals: targetDealIds.filter(did => dealDetails[did]?.isEngagements).length,
+            engagementsDeals: targetDealIds
+              .filter(did => dealDetails[did]?.isEngagements)
+              .map(did => dealDetails[did]?.name || did),
             nonEngDeals,
           });
         }
@@ -260,7 +262,7 @@ export default function App() {
                       <tr className="border-b bg-slate-50">
                         <th className="text-left p-3 text-slate-600 font-medium text-xs uppercase">Target</th>
                         <th className="text-left p-3 text-slate-600 font-medium text-xs uppercase">Owner</th>
-                        <th className="text-center p-3 text-slate-600 font-medium text-xs uppercase"># Engagements Pipeline Deals</th>
+                        <th className="text-left p-3 text-slate-600 font-medium text-xs uppercase">Engagements Pipeline Deal(s)</th>
                         <th className="text-left p-3 text-slate-600 font-medium text-xs uppercase">Non-Engagements Deals</th>
                         <th className="text-left p-3 text-slate-600 font-medium text-xs uppercase">Pipeline ID</th>
                       </tr>
@@ -284,8 +286,11 @@ export default function App() {
                                 <td className="p-3 text-slate-600" rowSpan={row.nonEngDeals.length}>
                                   {row.ownerName}
                                 </td>
-                                <td className="p-3 text-center text-slate-600" rowSpan={row.nonEngDeals.length}>
-                                  {row.engagementsDeals}
+                                <td className="p-3 text-slate-600" rowSpan={row.nonEngDeals.length}>
+                                  {row.engagementsDeals.length > 0
+                                    ? row.engagementsDeals.join(', ')
+                                    : <span className="text-red-400 italic">None</span>
+                                  }
                                 </td>
                               </>
                             ) : null}
